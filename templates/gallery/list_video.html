@@ -1,21 +1,17 @@
-{% extends 'base_eski.html' %}
+{% extends 'base.html' %}
+{% load i18n sana %}
+{% block title %}{% translate "Videogalereya" %}{% endblock %}
+{% block og_title %}{% translate "Videogalereya" %}{% endblock %}
 {% block context %}
-<div class="container-fluid mb-5   border-3">
-  <section class="slider">
-    <div class="hero-slider">
-      <!-- Start Single Slider -->
-      {% for video in videos %}
-      <div class="single-slider">
-        <h2>{{ video.title }}</h2>
-        <br>
-        <iframe width="100%" height="100%" src="{{ video.link }}" title="YouTube video player" frameborder="0" allow="autoplay;" allowfullscreen></iframe>
-      </div>
-      
-      {% endfor %}
-      <!-- End Single Slider -->
-    </div>
-  </section>
-    <!-- Gallery -->
-  
+<section class="page-head"><div class="wrap"><h1>{% translate "Videogalereya" %}</h1></div></section>
+<div class="wrap body">
+  {% if videos %}
+  <ul class="videos">
+    {% for item in videos %}
+    <li><a href="{% url 'video_deatil' item.id %}"><i aria-hidden="true"></i><b>{{ item.title }}</b></a><p>{{ item.added_date|sana }}</p></li>
+    {% endfor %}
+  </ul>
+  {% include 'pagination.html' %}
+  {% else %}<p class="empty">{% translate "Hozircha video joylanmagan." %}</p>{% endif %}
 </div>
-  {% endblock %}
+{% endblock %}

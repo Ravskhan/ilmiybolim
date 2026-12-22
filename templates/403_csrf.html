@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate "Forma muddati tugagan" %}{% endblock %}
+{% block context %}
+<section class="page-head error"><div class="wrap">
+  <h1>{% translate "Forma muddati tugagan" %}</h1>
+  <p>{% translate "Xavfsizlik uchun soʻrov qabul qilinmadi. Oldingi sahifaga qaytib, uni yangilang va formani qayta yuboring." %}</p>
+  <p class="actions"><a class="btn" href="{% url 'home_page' %}">{% translate "Bosh sahifaga oʻtish" %}</a> <a href="{% url 'library_list' %}">{% translate "Kutubxonada qidirish" %}</a></p>
+</div></section>
+{% endblock %}

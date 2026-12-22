@@ -64,7 +64,7 @@
       <li>
         <h3><a href="{% url 'library_deatil' work.id %}">{{ work.title }}</a></h3>
         <p>{{ work.full_name }}{% if work.department %}, {{ work.department.name }}{% endif %}</p>
-        <p class="kind">{{ work.get_type_display }}, {{ work.added_date|date:"Y" }}</p>
+        <p class="kind">{{ work.get_type_display }}{% if work.published_year %}, {{ work.published_year }}{% endif %}</p>
       </li>
       {% endfor %}
     </ul>

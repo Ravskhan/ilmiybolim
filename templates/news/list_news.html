@@ -1,63 +1,37 @@
-{% extends 'base_eski.html' %}
-
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% if topic %}{{ topic }}{% else %}{% translate "Eʼlonlar" %}{% endif %}{% endblock %}
+{% block og_title %}{% if topic %}{{ topic }}{% else %}{% translate "Eʼlonlar" %}{% endif %}{% endblock %}
 {% block context %}
-
-<div class="container mb-5">
-    <div class="row">
-        <div class="col-lg-8 col-12">
-            <div class="single-widget recent-post">
-                <br>
-                <h3 class="title mb-5">{{ news.get_news_type_display }}</h3>
-                <!-- Single Post -->
-                {% for nw in news_objects %}
-                    <div class="single-post">
-                        <div class="image">
-                            <img src="{{ nw.photo.url }}" alt="#" style="width: 100%; height: 20vw; object-fit: cover; object-position: center;">
-                        </div>
-                        <br>
-                        <div class="content">
-                            <h5><a href="{% url 'news-detail' nw.id %}">{{ nw.title }}</a></h5>
-                            <ul class="comment">
-                                <li><i class="fa fa-calendar" aria-hidden="true"></i>&nbsp;&nbsp;{{ nw.added_date }}&nbsp;&nbsp;&nbsp;<i class="fa fa-eye" aria-hidden="true"></i>&nbsp;&nbsp;{{ nw.views }}</li>
-                            </ul>
-                            <br>
-                        </div>
-                    </div>
-                {% endfor %}
-                <!-- End Single Post -->
-            </div>
-            
-            {% include 'paginatoin.html' %}
-        </div>
-        
-        
-        <div class="col-lg-4 col-12">
-            <div class="main-sidebar">
-                <!-- Single Widget -->
-                <form method="get">
-                    <div class="single-widget search">
-                        <div class="form">
-                            <input type="text" name="q" value="{{ request.GET.q }}">
-                            <button class="button" type="submit"><i class="fa fa-search"></i></button>
-                        </div>
-                    </div>    
-                </form>
-                <!--/ End Single Widget -->
-                <br><br>
-                <!-- Single Widget -->
-                <div class="single-widget category">
-                    <h3 class="title">E'lonlar</h3>
-                    <ul class="categor-list">
-                        {% for id, new in news %}
-                            <li><a href="{% url 'news_topic' id %}">{{ new }}</a></li>
-                        {% endfor %}
-                    </ul>
-                </div>
-                <!--/ End Single Widget -->
-            </div>
-        </div>
-    </div>
+<section class="page-head"><div class="wrap"><h1>{% if topic %}{{ topic }}{% else %}{% translate "Eʼlonlar" %}{% endif %}</h1></div></section>
+<div class="wrap split">
+  <aside>
+    <form class="search small" method="get" role="search">
+      <label for="q">{% translate "Eʼlon qidirish" %}</label>
+      <div><input id="q" name="q" type="search" value="{{ query }}" placeholder="{% translate "Eʼlon nomi" %}"><button type="submit">{% translate "Qidirish" %}</button></div>
+    </form>
+    <nav class="filter" aria-label="{% translate "Eʼlon turlari" %}">
+      <ul>
+        <li><a href="{% url 'news_list' %}"{% if not topic %} aria-current="page"{% endif %}>{% translate "Barcha eʼlonlar" %}</a></li>
+        {% for id, name in news %}<li><a href="{% url 'news_topic' id %}"{% if id == topic_id %} aria-current="page"{% endif %}>{{ name }}</a></li>{% endfor %}
+      </ul>
+    </nav>
+  </aside>
+  <div>
+    {% if query %}<p class="count" role="status">{% blocktranslate with n=page_obj.paginator.count %}“{{ query }}” boʻyicha {{ n }} ta eʼlon topildi.{% endblocktranslate %}</p>{% endif %}
+    {% if news_objects %}
+    <ol class="news">
+      {% for item in news_objects %}
+      <li>
+        <time datetime="{{ item.added_date|date:'Y-m-d' }}"><b>{{ item.added_date|date:"j" }}</b>{{ item.added_date|date:"F Y" }}</time>
+        <div><h2 class="h3"><a href="{% url 'news-detail' item.id %}">{{ item.title }}</a></h2><p>{{ item.get_news_type_display }}</p></div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% include 'pagination.html' %}
+    {% else %}
+    <p class="empty">{% if query %}{% translate "Boshqa soʻz bilan qidirib koʻring." %} <a href="{{ request.path }}">{% translate "Qidiruvni tozalash" %}</a>{% else %}{% translate "Hozircha eʼlon joylanmagan." %}{% endif %}</p>
+    {% endif %}
+  </div>
 </div>
-
-
 {% endblock %}

@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.db.models import Sum
 from django.utils import timezone
-from django.views.generic import View, ListView
+from django.utils.translation import gettext as _
 from django.contrib import messages
 
 from apps.library.models import Library
@@ -9,7 +9,6 @@ from apps.news.models import News
 from apps.gallery.models import Photo
 from .forms import ContactUsForm
 
-# Create your views here.
 
 
 def home_page(request):
@@ -31,17 +30,9 @@ def faoliyat(request):
 
 
 def contactus(request):
-
-    if request.method == 'POST':
-        form = ContactUsForm(request.POST)
-        print(form.data)
-        if form.is_valid():
-            form.save()
-            messages.success(request, "Xabar jo'natildi.")
-            return redirect('contactus')
-        else:
-            return render(request, 'blog/post_form.html', {'form': form})
-
-
-    return render(request, "contact.html")
-
+    form = ContactUsForm(request.POST or None, label_suffix="")
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, _("Xabaringiz yuborildi."))
+        return redirect("contactus")
+    return render(request, "contact.html", {"form": form})

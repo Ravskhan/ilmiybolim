@@ -1,40 +1,36 @@
-{% extends 'base_eski.html' %}
-
-{% block context %}	
-		<!-- Start Portfolio Details Area -->
-		<section class="pf-details section">
-			<div class="container">
-				<div class="row">
-					<div class="col-12">
-						<div class="inner-content">
-							<div class="date">
-								<ul>
-									<li><span>Hujjat turi :</span> {{ lib.get_type_display }} </li>
-                                    <li><span>Qo'shilgan sana :</span> {{ lib.added_date }} </li>
-									<li><span>Ko'rishlar soni :</span>{{ lib.views }}</li>
-								</ul>
-							</div>
-                            <div class="date">
-                                <ul>
-                                    <li><span>Kafedra :</span> {{ lib.department.name }} </li>
-                                    <li><span>Talaba/Professor</span>{{ lib.get_job_title_display }}</li>
-                                    <li><span>Ism sharifi :</span>{{ lib.full_name }}</li>
-                                </ul>    
-                            </div>
-							<div class="body-text">
-								<h3>{{ lib.title }}</h3>
-                                <p>{{ lib.description }}</p>
-
-                                <div class="mt-2">
-                                    <a href="{{ lib.pdf.url }}" target="_blank" class="btn btn-primary btn-block text-white">Ko'rish</a>
-                                </div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-		<!-- End Portfolio Details Area -->
-
-
+{% extends 'base.html' %}
+{% load i18n sana %}
+{% block title %}{{ lib.title }}{% endblock %}
+{% block og_title %}{{ lib.title }}{% endblock %}
+{% block description %}{{ lib.description|truncatechars:160 }}{% endblock %}
+{% block context %}
+<article>
+  <header class="page-head"><div class="wrap">
+    <a class="back" href="{% url 'library_topic' lib.type %}">{{ lib.get_type_display }}</a>
+    <h1>{{ lib.title }}</h1>
+    <p>{{ lib.full_name }}</p>
+  </div></header>
+  <div class="wrap split flip">
+    <div>
+      <h2>{% translate "Annotatsiya" %}</h2>
+      <div class="prose">{{ lib.description|linebreaks }}</div>
+      <section class="cite" aria-labelledby="h-iqt">
+        <h2 id="h-iqt">{% translate "Iqtibos olish" %}</h2>
+        <p id="iqtibos">{{ lib.citation }}</p>
+        <button class="btn" type="button" data-copy="iqtibos" data-done="{% translate "Nusxalandi" %}">{% translate "Nusxalash" %}</button>
+        <span class="sr" role="status"></span>
+      </section>
+    </div>
+    <aside>
+      {% if lib.pdf %}<a class="btn wide" href="{{ lib.pdf.url }}" target="_blank" rel="noopener">{% translate "PDF faylni ochish" %}</a>{% endif %}
+      <dl class="facts">
+        <div><dt>{% translate "Muallif" %}</dt><dd>{{ lib.full_name }} ({{ lib.get_job_title_display }})</dd></div>
+        {% if lib.department %}<div><dt>{% translate "Kafedra" %}</dt><dd>{{ lib.department.name }}</dd></div>{% endif %}
+        {% if lib.published_year %}<div><dt>{% translate "Nashr yili" %}</dt><dd>{{ lib.published_year }}</dd></div>{% endif %}
+        <div><dt>{% translate "Qoʻshilgan sana" %}</dt><dd>{{ lib.added_date|sana }}</dd></div>
+        <div><dt>{% translate "Koʻrishlar" %}</dt><dd>{{ lib.views }}</dd></div>
+      </dl>
+    </aside>
+  </div>
+</article>
 {% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load i18n sana %}
+{% block title %}{{ video.title }}{% endblock %}
+{% block og_title %}{{ video.title }}{% endblock %}
+{% block context %}
+<section class="page-head"><div class="wrap">
+  <a class="back" href="{% url 'video_list' %}">{% translate "Videogalereya" %}</a>
+  <h1>{{ video.title }}</h1>
+  <p>{{ video.added_date|sana }}</p>
+</div></section>
+<div class="wrap body">
+  {% if video.embed_url %}<iframe class="player" src="{{ video.embed_url }}" title="{{ video.title }}" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  {% elif video.link %}<a class="btn" href="{{ video.link }}" target="_blank" rel="noopener">{% translate "Videoni manba saytida ochish" %}</a>
+  {% else %}<p class="empty">{% translate "Video havolasi kiritilmagan." %}</p>{% endif %}
+</div>
+{% endblock %}

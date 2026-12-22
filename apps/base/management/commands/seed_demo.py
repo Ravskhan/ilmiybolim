@@ -62,16 +62,18 @@ class Command(BaseCommand):
         if News.objects.exists() or Library.objects.exists():
             raise CommandError("Baza bo'sh emas, namuna qo'shilmadi.")
 
-        for kind, title in reversed(NEWS):
+        for kind, title in reversed(NEWS * 2):  # sahifalashni ko'rish uchun
             News.objects.create(
                 news_type=kind, title=f"{TAG} {title}",
                 description="<p>Bu sahifa ko'rinishini tekshirish uchun yozilgan namuna matn. "
-                            "Haqiqiy e'lon admin panel orqali kiritiladi.</p>")
+                            "Haqiqiy e'lon admin panel orqali kiritiladi.</p>"
+                            "<h2>Kerakli hujjatlar</h2><ul><li>Namuna hujjat</li>"
+                            "<li>Yana bir namuna hujjat</li></ul>")
         for kind, title, dep in reversed(WORKS):
             department, _ = Department.objects.get_or_create(name=f"{TAG} {dep}")
             work = Library(
                 type=kind, title=f"{TAG} {title}", department=department,
-                full_name="Namuna Muallif", job_title=2,
+                full_name="Namuna Muallif", job_title=2, published_year=2025,
                 description="Namuna annotatsiya. Haqiqiy ish emas.")
             work.pdf.save("namuna.pdf", ContentFile(PDF), save=True)
         for name, caption in PHOTOS:

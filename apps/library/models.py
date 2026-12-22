@@ -1,3 +1,4 @@
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from apps.base.models import Department
 # Create your models here.
@@ -13,8 +14,8 @@ class Library(models.Model):
     DOCUMENT_TYPE = (
         (1, 'Avtoreferat'),
         (2, 'Maqola'),
-        (3, "Konferensiya to'plamlari"),
-        (4, "Talabalar to'plamlari"),
+        (3, "Konferensiya toʻplamlari"),
+        (4, "Talabalar toʻplamlari"),
         (5, "Monografiya"),
     )
 
@@ -26,6 +27,10 @@ class Library(models.Model):
 
     title = models.CharField(max_length=1023)
     description = models.TextField()
+    published_year = models.PositiveSmallIntegerField(
+        "Nashr yili", null=True, blank=True,
+        validators=[MinValueValidator(1900), MaxValueValidator(2100)],
+    )
     pdf = models.FileField(upload_to='documents/')
 
     views = models.IntegerField(default=1)
@@ -38,4 +43,8 @@ class Library(models.Model):
     def __str__(self):
         return self.title[:50]
 
-
+    @property
+    def citation(self):
+        """Faqat bazadagi ma'lumotlardan tuzilgan iqtibos (nashr joyi modelda yo'q)."""
+        text = f"{self.full_name.rstrip('.')}. {self.title.rstrip('.')}. {self.get_type_display()}"
+        return f"{text}, {self.published_year}." if self.published_year else f"{text}."
