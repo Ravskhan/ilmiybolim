@@ -148,19 +148,7 @@ python manage.py collectstatic --noinput
 
 So'ng **Web → Reload**. `git reset --hard` serverda kodga qo'lda kiritilgan o'zgarishlarni o'chiradi, shuning uchun kodni faqat o'z kompyuteringizda o'zgartiring.
 
-## 7. Yangilash
-
-```bash
-cd ~/ilmiybolim && workon ilmiy
-git pull
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py collectstatic --noinput
-```
-
-So'ng **Reload**.
-
-## 8. Himoyadan oldin
+## 9. Himoyadan oldin
 
 - Bepul sayt muddati 1 oy. **Web** sahifasida muddat sanasini ko'ring va himoya kunigacha yetishini tekshiring.
 - `db.sqlite3` faylini va `media` papkasini **Files** bo'limidan kompyuteringizga yuklab, zaxira nusxa oling. Ularni GitHub'ga qo'ymang.
