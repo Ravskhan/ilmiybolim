@@ -1,6 +1,7 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from apps.base.models import Department
+from apps.base.uploads import UploadTo, validate_pdf
 # Create your models here.
 
 
@@ -31,7 +32,7 @@ class Library(models.Model):
         "Nashr yili", null=True, blank=True,
         validators=[MinValueValidator(1900), MaxValueValidator(2100)],
     )
-    pdf = models.FileField(upload_to='documents/')
+    pdf = models.FileField(upload_to=UploadTo('documents'), validators=[validate_pdf])
 
     views = models.IntegerField(default=1)
     added_date = models.DateTimeField(auto_now_add=True)

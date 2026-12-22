@@ -7,9 +7,12 @@
 <div class="wrap body two">
   <section aria-labelledby="h-xabar">
     <h2 id="h-xabar">{% translate "Boʻlimga xabar yuborish" %}</h2>
+    {% if limited %}<p class="flash alert-danger" role="alert">{% translate "Juda koʻp xabar yuborildi. 10 daqiqadan soʻng qayta urinib koʻring." %}</p>{% endif %}
     {% if form.errors %}<p class="flash alert-danger" role="alert">{% translate "Xabar yuborilmadi. Quyidagi maydonlarni tuzating." %}</p>{% endif %}
     <form class="fields" method="post" novalidate>
       {% csrf_token %}
+      {# Botlar uchun tuzoq: odamga ko'rinmaydi, to'ldirilsa xabar saqlanmaydi. #}
+      <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       {{ form.non_field_errors }}
       {% for field in form %}
       <div class="{% if field.errors %}bad{% endif %}">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>

@@ -1,6 +1,11 @@
 from django.db import models
-from ckeditor.fields import RichTextField
+from html import unescape
+
 from django.utils.html import strip_tags
+from django_prose_editor.fields import ProseEditorField
+
+from apps.base.html import clean_html
+from apps.base.uploads import UploadTo, validate_photo
 
 # Create your models here.
 
@@ -18,8 +23,15 @@ NEWS_TYPE = (
 class News(models.Model):
     news_type = models.IntegerField(choices=NEWS_TYPE)
     title = models.CharField(max_length=1023)
-    description = RichTextField()
-    photo = models.ImageField(upload_to='news/', default='back1.jpg')
+    description = ProseEditorField(
+        extensions={
+            "Bold": True, "Italic": True, "Underline": True, "Heading": {"levels": [2, 3, 4]},
+            "BulletList": True, "OrderedList": True, "ListItem": True, "Blockquote": True, "HorizontalRule": True,
+            "Link": True, "Table": True, "TableRow": True, "TableHeader": True, "TableCell": True,
+            "Image": True, "HardBreak": True,
+        },
+        sanitize=clean_html)
+    photo = models.ImageField(upload_to=UploadTo('news'), default='back1.jpg', validators=[validate_photo])
     min_desc = models.TextField(max_length=200, blank=True)  # yangi o'zgaruvchi
     views = models.IntegerField(default=1)
     added_date = models.DateTimeField(auto_now_add=True)
@@ -29,15 +41,9 @@ class News(models.Model):
 
 
     def save(self, *args, **kwargs):
-        # HTML teglarini olib tashlash
-        plain_text = strip_tags(self.description)
-        # Matnni 200 ta belgi bilan cheklash
-        max_length = 100
-        if len(plain_text) > max_length:
-            self.min_desc = plain_text[:max_length]
-        else:
-            self.min_desc = plain_text
-        super(News, self).save(*args, **kwargs)
+        self.description = clean_html(self.description)
+        self.min_desc = unescape(strip_tags(self.description))[:100]
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.title[:50]

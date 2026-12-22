@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load i18n sana %}
+{% load i18n sana tozala %}
 {% block title %}{{ new.title }}{% endblock %}
 {% block og_title %}{{ new.title }}{% endblock %}
 {% block description %}{{ new.min_desc }}{% endblock %}
@@ -13,7 +13,7 @@
   <div class="wrap reading">
     {# Standart surat (back1.jpg) e'longa aloqador emas, shuning uchun ko'rsatilmaydi. #}
     {% if new.photo and new.photo.name != 'back1.jpg' %}<img class="lead" src="{{ new.photo.url }}" alt="">{% endif %}
-    <div class="prose">{{ new.description|safe }}</div>
+    <div class="prose">{{ new.description|tozala }}</div>
   </div>
 </article>
 {% endblock %}

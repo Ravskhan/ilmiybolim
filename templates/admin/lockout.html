@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate "Kirish vaqtincha yopildi" %}{% endblock %}
+{% block context %}
+<section class="page-head error"><div class="wrap">
+  <h1>{% translate "Kirish vaqtincha yopildi" %}</h1>
+  <p>{% translate "Parol bir necha marta notoʻgʻri kiritildi. 30 daqiqadan soʻng qayta urinib koʻring." %}</p>
+</div></section>
+{% endblock %}

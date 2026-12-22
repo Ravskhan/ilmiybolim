@@ -1,0 +1,39 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.14.11
+[manager]	WARNING	Test in comment: xabar is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: matni is not a test name or id, ignoring
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps\base\adminsite.py:18
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps\base\adminsite.py:16
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps\base\adminsite.py:17
+[tester]	WARNING	nosec encountered (B105), but no failed test on file apps\base\adminsite.py:18
+[manager]	WARNING	Test in comment: clean_html is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: allowlist is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: bilan is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: tozalaydi is not a test name or id, ignoring
+[tester]	WARNING	nosec encountered (B703), but no failed test on file apps\base\templatetags\tozala.py:12
+Working... ---------------------------------------- 100% 0:00:00
+Run started:2026-12-22 17:51:40.523491+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 1162
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 4
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):

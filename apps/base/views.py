@@ -8,6 +8,7 @@ from apps.library.models import Library
 from apps.news.models import News
 from apps.gallery.models import Photo
 from .forms import ContactUsForm
+from .limits import too_many_requests
 
 
 
@@ -31,8 +32,13 @@ def faoliyat(request):
 
 def contactus(request):
     form = ContactUsForm(request.POST or None, label_suffix="")
-    if request.method == "POST" and form.is_valid():
-        form.save()
-        messages.success(request, _("Xabaringiz yuborildi."))
-        return redirect("contactus")
+    if request.method == "POST":
+        if too_many_requests(request, "contact", limit=5, seconds=600):
+            form = ContactUsForm(initial=request.POST.dict(), label_suffix="")
+            return render(request, "contact.html", {"form": form, "limited": True}, status=429)
+        if form.is_valid():
+            if not request.POST.get("website"):
+                form.save()
+            messages.success(request, _("Xabaringiz yuborildi."))
+            return redirect("contactus")
     return render(request, "contact.html", {"form": form})
