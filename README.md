@@ -38,6 +38,8 @@ Sayt HTTPS bilan, Nginx kabi proksi ortida ishlashi kerak. Nginx `/static/` va `
 - Yangi xodim: admin panelda foydalanuvchi yarating, "staff" belgisini va guruhni bering, so'ng `setup_2fa`.
 - Telefon yo'qolsa: `setup_2fa <login> --reset`. Kirish qulflansa: `axes_reset_username <login>`.
 
+PythonAnywhere'ga joylash: [docs/pythonanywhere.md](docs/pythonanywhere.md).
+
 ## Testlar
 
 `python manage.py test`. Hujum ssenariylari `apps/base/test_security.py` da, tekshiruv natijalari `docs/xavfsizlik/` da.
