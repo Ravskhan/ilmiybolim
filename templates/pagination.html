@@ -1,0 +1,6 @@
+{% load i18n %}{% if is_paginated %}
+<nav class="pages" aria-label="{% translate "Sahifalar" %}">
+  {% if page_obj.has_previous %}<a rel="prev" href="{% querystring page=page_obj.previous_page_number %}">{% translate "Oldingi" %}</a>{% endif %}
+  <span>{% blocktranslate with n=page_obj.number total=page_obj.paginator.num_pages %}{{ n }}-sahifa, jami {{ total }}{% endblocktranslate %}</span>
+  {% if page_obj.has_next %}<a rel="next" href="{% querystring page=page_obj.next_page_number %}">{% translate "Keyingi" %}</a>{% endif %}
+</nav>{% endif %}

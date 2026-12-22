@@ -1,27 +1,24 @@
 {% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate "Fotogalereya" %}{% endblock %}
+{% block og_title %}{% translate "Fotogalereya" %}{% endblock %}
 {% block context %}
-<div class="container-fluid mb-5   border-3">
-  <section class="slider">
-    <div class="hero-slider">
-      <!-- Start Single Slider -->
-      {% for photo in photos %}
-      <div class="single-slider" style="background-image:url('{{ photo.photo.url }}')">
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-7">
-              <div class="text">
-                <h1>{{ photo.title }}</h1>
-                <p>{{ photo.description }}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      {% endfor %}
-      <!-- End Single Slider -->
-    </div>
-  </section>
-    <!-- Gallery -->
-  
+<section class="page-head"><div class="wrap"><h1>{% translate "Fotogalereya" %}</h1></div></section>
+<div class="wrap body">
+  {% if photos %}
+  <ul class="tiles" data-lightbox>
+    {% for item in photos %}
+    <li><a href="{% url 'photo_deatil' item.id %}" data-full="{{ item.photo.url }}">
+      <img src="{{ item.photo.url }}" alt="{% if not item.title %}{% translate "Nomsiz surat" %}{% endif %}" loading="lazy">
+      {% if item.title %}<span>{{ item.title }}</span>{% endif %}
+    </a></li>
+    {% endfor %}
+  </ul>
+  {% include 'pagination.html' %}
+  <dialog class="box" aria-label="{% translate "Suratni kattalashtirib koʻrish" %}">
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <div><button type="button" data-step="-1">{% translate "Oldingi" %}</button><button type="button" data-step="1">{% translate "Keyingi" %}</button><button type="button" data-close>{% translate "Yopish" %}</button></div>
+  </dialog>
+  {% else %}<p class="empty">{% translate "Hozircha surat joylanmagan." %}</p>{% endif %}
 </div>
-  {% endblock %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate "Bu sahifaga ruxsat yoʻq" %}{% endblock %}
+{% block context %}
+<section class="page-head error"><div class="wrap">
+  <h1>{% translate "Bu sahifaga ruxsat yoʻq" %}</h1>
+  <p>{% translate "Sahifani koʻrish uchun huquqingiz yetarli emas." %}</p>
+  <p class="actions"><a class="btn" href="{% url 'home_page' %}">{% translate "Bosh sahifaga oʻtish" %}</a> <a href="{% url 'library_list' %}">{% translate "Kutubxonada qidirish" %}</a></p>
+</div></section>
+{% endblock %}

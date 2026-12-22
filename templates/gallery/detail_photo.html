@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load i18n sana %}
+{% block title %}{% if photo.title %}{{ photo.title }}{% else %}{% translate "Surat" %}{% endif %}{% endblock %}
+{% block context %}
+<section class="page-head"><div class="wrap">
+  <a class="back" href="{% url 'photo_list' %}">{% translate "Fotogalereya" %}</a>
+  <h1>{% if photo.title %}{{ photo.title }}{% else %}{% translate "Surat" %}{% endif %}</h1>
+  <p>{{ photo.added_date|sana }}</p>
+</div></section>
+<div class="wrap body">
+  <img class="full" src="{{ photo.photo.url }}" alt="{{ photo.title }}">
+  {% if photo.description %}<div class="prose">{{ photo.description|linebreaks }}</div>{% endif %}
+</div>
+{% endblock %}

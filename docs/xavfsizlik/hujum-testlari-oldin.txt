@@ -1,0 +1,226 @@
+Creating test database for alias 'default'...
+System check identified some issues:
+
+WARNINGS:
+?: (ckeditor.W001) django-ckeditor bundles CKEditor 4.22.1 which isn't supported anmyore and which does have unfixed security issues, see for example https://ckeditor.com/cke4/release/CKEditor-4.24.0-LTS . You should consider strongly switching to a different editor (maybe CKEditor 5 respectively django-ckeditor-5 after checking whether the CKEditor 5 license terms work for you) or switch to the non-free CKEditor 4 LTS package. See https://ckeditor.com/ckeditor-4-support/ for more on this. (Note! This notice has been added by the django-ckeditor developers and we are not affiliated with CKSource and were not involved in the licensing change, so please refrain from complaining to us. Thanks.)
+
+System check identified 1 issue (0 silenced).
+FFFFFFFF.FFFFFFFFFFFFFF
+======================================================================
+FAIL: test_admin_password_guessing_is_locked (apps.base.test_security.SecurityTests.test_admin_password_guessing_is_locked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 118, in test_admin_password_guessing_is_locked
+    self.assertNotIn("_auth_user_id", self.client.session)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '_auth_user_id' unexpectedly found in <django.contrib.sessions.backends.db.SessionStore object at 0x0000022BA3093CE0>
+
+======================================================================
+FAIL: test_contact_bot_trap (apps.base.test_security.SecurityTests.test_contact_bot_trap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 111, in test_contact_bot_trap
+    self.assertFalse(ContactUs.objects.exists())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_contact_flood_is_limited (apps.base.test_security.SecurityTests.test_contact_flood_is_limited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 106, in test_contact_flood_is_limited
+    self.assertEqual(codes[-1], 429)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 302 != 429
+
+======================================================================
+FAIL: test_foreign_video_link_is_rejected (apps.base.test_security.SecurityTests.test_foreign_video_link_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 100, in test_foreign_video_link_is_rejected
+    self.assertFalse(Video.objects.exists())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_html_disguised_as_pdf_is_rejected (apps.base.test_security.SecurityTests.test_html_disguised_as_pdf_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 82, in test_html_disguised_as_pdf_is_rejected
+    self.assertFalse(self.upload("hujum.pdf", b"<script>alert(1)</script>"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_html_file_is_rejected (apps.base.test_security.SecurityTests.test_html_file_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 79, in test_html_file_is_rejected
+    self.assertFalse(self.upload("hujum.html", b"<script>alert(1)</script>"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_image_with_wrong_extension_is_rejected (apps.base.test_security.SecurityTests.test_image_with_wrong_extension_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 94, in test_image_with_wrong_extension_is_rejected
+    self.assertEqual(Photo.objects.count() > before, ok, name)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False : a.gif
+
+======================================================================
+FAIL: test_real_pdf_is_accepted_and_renamed (apps.base.test_security.SecurityTests.test_real_pdf_is_accepted_and_renamed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 76, in test_real_pdf_is_accepted_and_renamed
+    self.assertNotIn("Avtoreferat", Library.objects.first().pdf.name)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Avtoreferat' unexpectedly found in 'documents/Avtoreferat.pdf'
+
+======================================================================
+FAIL: test_security_headers (apps.base.test_security.SecurityTests.test_security_headers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 123, in test_security_headers
+    self.assertIn("default-src 'self'", policy)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "default-src 'self'" not found in ''
+
+======================================================================
+FAIL: test_too_large_pdf_is_rejected (apps.base.test_security.SecurityTests.test_too_large_pdf_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "venv\Lib\site-packages\django\test\utils.py", line 456, in inner
+    return func(*args, **kwargs)
+  File "apps\base\test_security.py", line 86, in test_too_large_pdf_is_rejected
+    self.assertFalse(self.upload("katta.pdf", b"%PDF-1.7" + b"0" * 200))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_xss_already_in_database (apps.base.test_security.SecurityTests.test_xss_already_in_database) [<script>alert(1)</script>]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 57, in test_xss_already_in_database
+    self.assertFalse([b for b in BAD if b in self.body(news)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['alert(1)'] is not false
+
+======================================================================
+FAIL: test_xss_already_in_database (apps.base.test_security.SecurityTests.test_xss_already_in_database) [<img src="x" onerror="alert(1)">]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 57, in test_xss_already_in_database
+    self.assertFalse([b for b in BAD if b in self.body(news)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['alert(1)', 'onerror'] is not false
+
+======================================================================
+FAIL: test_xss_already_in_database (apps.base.test_security.SecurityTests.test_xss_already_in_database) [<a href="javascript:alert(1)">bosing</a>]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 57, in test_xss_already_in_database
+    self.assertFalse([b for b in BAD if b in self.body(news)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['alert(1)', 'javascript:'] is not false
+
+======================================================================
+FAIL: test_xss_already_in_database (apps.base.test_security.SecurityTests.test_xss_already_in_database) [<iframe src="https://evil.example"></iframe>]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 57, in test_xss_already_in_database
+    self.assertFalse([b for b in BAD if b in self.body(news)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['evil.example'] is not false
+
+======================================================================
+FAIL: test_xss_already_in_database (apps.base.test_security.SecurityTests.test_xss_already_in_database) [<svg onload="alert(1)"></svg>]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 57, in test_xss_already_in_database
+    self.assertFalse([b for b in BAD if b in self.body(news)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['alert(1)', 'onload'] is not false
+
+======================================================================
+FAIL: test_xss_already_in_database (apps.base.test_security.SecurityTests.test_xss_already_in_database) [<p style="position:fixed;inset:0">qoplama</p>]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 57, in test_xss_already_in_database
+    self.assertFalse([b for b in BAD if b in self.body(news)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['position:fixed'] is not false
+
+======================================================================
+FAIL: test_xss_in_new_news (apps.base.test_security.SecurityTests.test_xss_in_new_news) [<script>alert(1)</script>]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 50, in test_xss_in_new_news
+    self.assertFalse([b for b in BAD if b in body], body)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['alert(1)'] is not false : <script>alert(1)</script></div>
+  </div>
+
+
+======================================================================
+FAIL: test_xss_in_new_news (apps.base.test_security.SecurityTests.test_xss_in_new_news) [<img src="x" onerror="alert(1)">]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 50, in test_xss_in_new_news
+    self.assertFalse([b for b in BAD if b in body], body)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['alert(1)', 'onerror'] is not false : <img src="x" onerror="alert(1)"></div>
+  </div>
+
+
+======================================================================
+FAIL: test_xss_in_new_news (apps.base.test_security.SecurityTests.test_xss_in_new_news) [<a href="javascript:alert(1)">bosing</a>]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 50, in test_xss_in_new_news
+    self.assertFalse([b for b in BAD if b in body], body)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['alert(1)', 'javascript:'] is not false : <a href="javascript:alert(1)">bosing</a></div>
+  </div>
+
+
+======================================================================
+FAIL: test_xss_in_new_news (apps.base.test_security.SecurityTests.test_xss_in_new_news) [<iframe src="https://evil.example"></iframe>]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 50, in test_xss_in_new_news
+    self.assertFalse([b for b in BAD if b in body], body)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['evil.example'] is not false : <iframe src="https://evil.example"></iframe></div>
+  </div>
+
+
+======================================================================
+FAIL: test_xss_in_new_news (apps.base.test_security.SecurityTests.test_xss_in_new_news) [<svg onload="alert(1)"></svg>]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 50, in test_xss_in_new_news
+    self.assertFalse([b for b in BAD if b in body], body)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['alert(1)', 'onload'] is not false : <svg onload="alert(1)"></svg></div>
+  </div>
+
+
+======================================================================
+FAIL: test_xss_in_new_news (apps.base.test_security.SecurityTests.test_xss_in_new_news) [<p style="position:fixed;inset:0">qoplama</p>]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "apps\base\test_security.py", line 50, in test_xss_in_new_news
+    self.assertFalse([b for b in BAD if b in body], body)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['position:fixed'] is not false : <p style="position:fixed;inset:0">qoplama</p></div>
+  </div>
+
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.576s
+
+FAILED (failures=22)
+Destroying test database for alias 'default'...
+Found 13 test(s).

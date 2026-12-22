@@ -1,194 +1,99 @@
 {% extends 'base.html' %}
-
-{% load static %}
-
+{% load static i18n %}
 {% block context %}
-<section class="slider" style="background-image: url( {% static 'img/black1.png' %} );">
-    <div class="hero-slider">
-        <!-- Start Single Slider -->
-        {% for library in last_three_library %}
-        <div class="single-slider">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-7">
-                        <div class="text">
-                            <h1 class="truncate">{{ library.title }}</h1>
-                            <p class="truncate">{{ library.description }}</p>
-                            <div class="button">
-                                <a href="{% url 'library_deatil' library.id %}" class="btn">Kirish</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>  
-        </div>        
-        {% endfor %}
-        <!-- End Single Slider -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1>{% translate "Ilmiy-tadqiqotlar, innovatsiyalar va ilmiy-pedagogik kadrlar tayyorlash boʻlimi" %}</h1>
+      <form class="search" action="{% url 'library_list' %}" method="get" role="search">
+        <label for="q">{% translate "Kutubxonadan ilmiy ish qidirish" %}</label>
+        <div><input id="q" name="q" type="search" placeholder="{% translate "Ish nomi" %}" required><button type="submit">{% translate "Qidirish" %}</button></div>
+      </form>
+      <ul class="types" aria-label="{% translate "Kutubxona boʻlimlari" %}">
+        {% for id, name in libraries %}<li><a href="{% url 'library_topic' id %}">{{ name }}</a></li>{% endfor %}
+      </ul>
     </div>
+    <svg class="portal" viewBox="0 0 480 560" role="img" aria-label="{% translate "Akademiya binosi" %}">
+      <defs>
+        <pattern id="koshin" width="48" height="48" patternUnits="userSpaceOnUse">
+          <rect width="48" height="48" fill="#0b78c4"/>
+          <polygon points="48.00,24.00 40.97,31.03 40.97,40.97 31.03,40.97 24.00,48.00 16.97,40.97 7.03,40.97 7.03,31.03 0.00,24.00 7.03,16.97 7.03,7.03 16.97,7.03 24.00,0.00 31.03,7.03 40.97,7.03 40.97,16.97" fill="#12a5b5" stroke="#fbe3c0" stroke-width="1.6"/>
+          <polygon points="48.00,24.00 40.97,31.03 40.97,40.97 31.03,40.97 24.00,48.00 16.97,40.97 7.03,40.97 7.03,31.03 0.00,24.00 7.03,16.97 7.03,7.03 16.97,7.03 24.00,0.00 31.03,7.03 40.97,7.03 40.97,16.97" fill="#231a5e" transform="translate(24 24) scale(.36) translate(-24 -24)"/>
+        </pattern>
+        <clipPath id="ravoq"><path d="M72 560V238C72 158 150 128 240 60C330 128 408 158 408 238V560Z"/></clipPath>
+      </defs>
+      <rect width="480" height="560" fill="#231a5e"/>
+      <rect x="12" y="12" width="456" height="560" fill="url(#koshin)"/>
+      <image href="{% static 'img/hero-portal.webp' %}" x="40" y="56" width="404" height="505" preserveAspectRatio="xMidYMid slice" clip-path="url(#ravoq)"/>
+      <path d="M72 562V238C72 158 150 128 240 60C330 128 408 158 408 238V562" fill="none" stroke="#231a5e" stroke-width="14"/>
+      <path d="M72 562V238C72 158 150 128 240 60C330 128 408 158 408 238V562" fill="none" stroke="#f7c48a" stroke-width="6"/>
+    </svg>
+  </div>
 </section>
-<!--/ End Slider Area -->
 
-
-<!-- Start Schedule Area -->
-<section class="schedule">
-    <div class="container">
-        <div class="schedule-inner">
-            <div class="row">
-                {% for news in last_three_news %}    
-                <div class="col-lg-4 col-md-6 col-12 ">
-                    <!-- single-schedule -->
-                    <div class="single-schedule first">
-                        <div class="inner">
-                            <div class="icon">
-                                <i class="fa fa-book"></i>
-                            </div>
-                            <div class="single-content">
-                                <span>{{ news.get_news_type_display }}</span>
-                                <h4>{{ news.title }}</h4>
-                                <p>{{ news.min_desc | safe }}</p>
-                                <a href="{% url 'news-detail' news.id %}">Kirish<i class="fa fa-long-arrow-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-    </div>
+<section class="band" aria-labelledby="h-elon">
+  <div class="wrap">
+    <div class="head"><h2 id="h-elon">{% translate "Soʻnggi eʼlonlar" %}</h2><a href="{% url 'news_list' %}">{% translate "Barcha eʼlonlar" %}</a></div>
+    {% if latest_news %}
+    <ol class="news">
+      {% for item in latest_news %}
+      <li>
+        <time datetime="{{ item.added_date|date:'Y-m-d' }}"><b>{{ item.added_date|date:"j" }}</b>{{ item.added_date|date:"F Y" }}</time>
+        <div><h3><a href="{% url 'news-detail' item.id %}">{{ item.title }}</a></h3><p>{{ item.get_news_type_display }}</p></div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}<p class="empty">{% translate "Hozircha eʼlon joylanmagan." %}</p>{% endif %}
+  </div>
 </section>
-<!--/End Start schedule Area -->
 
-<!-- Start Feautes -->
-<section class="Feautes section">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="section-title">
-                    <h2>O'zbekiston xalqaro islom akademiyasi</h2>
-                    <p>Ilmiy-tadqiqotlar, innovatsiyalar va ilmiy-pedagogik kadrlar tayyorlash bo‘limining vazifalari:</p>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-4 col-12">
-                <!-- Start Single features -->
-                <div class="single-features">
-                    <div class="signle-icon">
-                        <i class="icofont-book"></i>
-                    </div>
-                    <h3>1</h3>
-                    <p>Akademiyaning ilmiy tadqiqot ishlari rejasini ishlab chiqish va amalga oshirilishini muntazam nazorat qilish</p>
-                </div>
-                <!-- End Single features -->
-            </div>
-            <div class="col-lg-4 col-12">
-                <!-- Start Single features -->
-                <div class="single-features">
-                    <div class="signle-icon">
-                        <i class="icofont-student-alt"></i>
-                    </div>
-                    <h3>2</h3>
-                    <p>Akademiyada tayanch doktorantura, doktorantura hamda mustaqil izlanuvchilar qabul jarayonini tashkil etish</p>
-                </div>
-                <!-- End Single features -->
-            </div>
-            <div class="col-lg-4 col-12">
-                <!-- Start Single features -->
-                <div class="single-features last">
-                    <div class="signle-icon">
-                        <i class="icofont-university"></i>
-                    </div>
-                    <h3>3</h3>
-                    <p>Akademiyada tayanch doktorantura, doktorantura hamda mustaqil izlanuvchilar qabul jarayonini tashkil etish</p>
-                </div>
-                <!-- End Single features -->
-            </div>
-        </div>
+<section class="band dark" aria-labelledby="h-kut">
+  <div class="wrap lib">
+    <div class="lib-side">
+      <h2 id="h-kut">{% translate "Kutubxonaga yangi qoʻshilganlar" %}</h2>
+      <dl>
+        <div><dt>{% translate "Jami materiallar" %}</dt><dd>{{ total_count_library }}</dd></div>
+        <div><dt>{% translate "Shu oyda qoʻshilgan" %}</dt><dd>{{ current_month_upload_count }}</dd></div>
+        <div><dt>{% translate "Jami koʻrishlar" %}</dt><dd>{{ total_count_views }}</dd></div>
+      </dl>
+      <a class="btn" href="{% url 'library_list' %}">{% translate "Kutubxonani ochish" %}</a>
     </div>
+    {% if latest_library %}
+    <ul class="works">
+      {% for work in latest_library %}
+      <li>
+        <h3><a href="{% url 'library_deatil' work.id %}">{{ work.title }}</a></h3>
+        <p>{{ work.full_name }}{% if work.department %}, {{ work.department.name }}{% endif %}</p>
+        <p class="kind">{{ work.get_type_display }}{% if work.published_year %}, {{ work.published_year }}{% endif %}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="empty">{% translate "Hozircha material joylanmagan." %}</p>{% endif %}
+  </div>
 </section>
-<!--/ End Feautes -->
 
-<!-- Start Fun-facts -->
-<div id="fun-facts" class="fun-facts section overlay">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-3 col-md-6 col-12">
-                <!-- Start Single Fun -->
-                <div class="single-fun">
-                    <i class="icofont-book"></i>
-                    <div class="content">
-                        <span class="counter">{{ total_count_library }}</span>
-                        <p>Jami yuklangan materiallar</p>
-                    </div>
-                </div>
-                <!-- End Single Fun -->
-            </div>
-            <div class="col-lg-3 col-md-6 col-12">
-                <!-- Start Single Fun -->
-                <div class="single-fun">
-                    <i class="icofont-eye"></i>
-                    <div class="content">
-                        <span class="counter">{{ total_count_views }}</span>
-                        <p>Jami ko'rishlar soni</p>
-                    </div>
-                </div>
-                <!-- End Single Fun -->
-            </div>
-            <div class="col-lg-3 col-md-6 col-12">
-                <!-- Start Single Fun -->
-                <div class="single-fun">
-                    <i class="icofont-book"></i>
-                    <div class="content">
-                        <span class="counter">{{ current_month_upload_count }}</span>
-                        <p>Bu oyda yuklangan materiallar soni</p>
-                    </div>
-                </div>
-                <!-- End Single Fun -->
-            </div>
-            <div class="col-lg-3 col-md-6 col-12">
-                <!-- Start Single Fun -->
-                <div class="single-fun">
-                    <i class="icofont-eye"></i>
-                    <div class="content">
-                        <span class="counter">{{ current_month_upload_views }}</span>
-                        <p>Bu oydagi ko'rishlar soni</p>
-                    </div>
-                </div>
-                <!-- End Single Fun -->
-            </div>
-        </div>
+<section class="band" aria-labelledby="h-vaz">
+  <div class="wrap">
+    <div class="head"><h2 id="h-vaz">{% translate "Boʻlim nima bilan shugʻullanadi" %}</h2><a href="{% url 'faoliyat' %}">{% translate "Barcha vazifalar" %}</a></div>
+    <div class="tasks">
+      <div><h3>{% translate "Doktoranturaga qabul" %}</h3><p>{% translate "Tayanch doktorantura (PhD), doktorantura (DSc) va mustaqil izlanuvchilikka hujjat qabul qilish hamda kirish imtihonlarini tashkil etish." %}</p></div>
+      <div><h3>{% translate "Malakaviy imtihon va attestatsiya" %}</h3><p>{% translate "Imtihon hujjatlarini OAK bilan muvofiqlashtirish, izlanuvchilarni attestatsiyadan oʻtkazish." %}</p></div>
+      <div><h3>{% translate "Seminar va konferensiyalar" %}</h3><p>{% translate "Doktorantlar uchun ilmiy seminarlar oʻtkazish, xalqaro va respublika konferensiyalarini muvofiqlashtirish." %}</p></div>
+      <div><h3>{% translate "Ilmiy nashrlar" %}</h3><p>{% translate "Professor-oʻqituvchilarning monografiya va risolalarini nashrga tayyorlash jarayonini muvofiqlashtirish." %}</p></div>
     </div>
-</div>
-<!--/ End Fun-facts -->
-
-
-
-<!-- Start portfolio -->
-<section class="portfolio section" >
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="section-title">
-                    <h2>FOTOGALEREYA</h2>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-lg-12 col-12">
-                <div class="owl-carousel portfolio-slider">
-                    {% for img in last_five_photo %}
-                    <div class="single-pf">
-                        <img src="{{ img.photo.url }}" alt="#">
-                    </div>
-                    {% endfor %}
-                </div>
-            </div>
-        </div>
-    </div>
+  </div>
 </section>
-<!--/ End portfolio -->
 
-
+{% if latest_photos %}
+<section class="band sand" aria-labelledby="h-foto">
+  <div class="wrap">
+    <div class="head"><h2 id="h-foto">{% translate "Fotogalereya" %}</h2><a href="{% url 'photo_list' %}">{% translate "Barcha suratlar" %}</a></div>
+    <ul class="photos">
+      {% for item in latest_photos %}
+      <li><figure><img src="{{ item.photo.url }}" alt="{{ item.title }}" loading="lazy">{% if item.title %}<figcaption>{{ item.title }}</figcaption>{% endif %}</figure></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

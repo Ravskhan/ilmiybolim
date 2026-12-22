@@ -6,3 +6,6 @@ __pycache__/
 *$py.class
 db.sqlite3
 text.txt
+
+staticfiles/
+media/documents/

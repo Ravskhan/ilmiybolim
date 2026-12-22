@@ -1,32 +1,19 @@
 {% extends 'base.html' %}
-
-{% block context %}	
-		<!-- Start Portfolio Details Area -->
-		<section class="pf-details section">
-			<div class="container">
-				<div class="row">
-					<div class="col-12">
-						<div class="inner-content">
-							<div class="image-slider">
-								<img src="{{ new.photo.url }}" alt="#" style="height: 30vw; object-fit: cover; object-position: center;">
-							</div>
-							<div class="date">
-								<ul>
-									<li><span>E'lon turi :</span> {{ new.get_news_type_display }} </li>
-									<li><span>Qo'shilgan sana :</span> {{ new.added_date }} </li>
-									<li><span>Ko'rishlar soni :</span>{{ new.views }}</li>
-								</ul>
-							</div>
-							<div class="body-text">
-								<h3>{{ new.title }}</h3>
-                                {{ new.description | safe}}
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-		<!-- End Portfolio Details Area -->
-
-
+{% load i18n sana tozala %}
+{% block title %}{{ new.title }}{% endblock %}
+{% block og_title %}{{ new.title }}{% endblock %}
+{% block description %}{{ new.min_desc }}{% endblock %}
+{% block context %}
+<article>
+  <header class="page-head"><div class="wrap">
+    <a class="back" href="{% url 'news_topic' new.news_type %}">{{ new.get_news_type_display }}</a>
+    <h1>{{ new.title }}</h1>
+    <p><time datetime="{{ new.added_date|date:'Y-m-d' }}">{{ new.added_date|sana }}</time>, {% blocktranslate with n=new.views %}{{ n }} marta koʻrilgan{% endblocktranslate %}</p>
+  </div></header>
+  <div class="wrap reading">
+    {# Standart surat (back1.jpg) e'longa aloqador emas, shuning uchun ko'rsatilmaydi. #}
+    {% if new.photo and new.photo.name != 'back1.jpg' %}<img class="lead" src="{{ new.photo.url }}" alt="">{% endif %}
+    <div class="prose">{{ new.description|tozala }}</div>
+  </div>
+</article>
 {% endblock %}

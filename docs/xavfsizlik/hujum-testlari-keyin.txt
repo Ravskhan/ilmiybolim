@@ -1,0 +1,96 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 23 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: csp, django_otp, django_prose_editor, messages, staticfiles
+  Apply all migrations: admin, auth, axes, base, contenttypes, gallery, library, news, otp_static, otp_totp, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying axes.0001_initial... OK
+  Applying axes.0002_auto_20151217_2044... OK
+  Applying axes.0003_auto_20160322_0929... OK
+  Applying axes.0004_auto_20181024_1538... OK
+  Applying axes.0005_remove_accessattempt_trusted... OK
+  Applying axes.0006_remove_accesslog_trusted... OK
+  Applying axes.0007_alter_accessattempt_unique_together... OK
+  Applying axes.0008_accessfailurelog... OK
+  Applying axes.0009_add_session_hash... OK
+  Applying axes.0010_accessattemptexpiration... OK
+  Applying base.0001_initial... OK
+  Applying base.0002_contactus... OK
+  Applying gallery.0001_initial... OK
+  Applying gallery.0002_alter_photo_options_alter_video_options... OK
+  Applying gallery.0003_alter_photo_views_alter_video_views... OK
+  Applying gallery.0004_alter_photo_description_alter_photo_title... OK
+  Applying gallery.0005_xavfsiz_yuklash... OK
+  Applying library.0001_initial... OK
+  Applying library.0002_alter_library_type_alter_library_views... OK
+  Applying library.0003_published_year... OK
+  Applying library.0004_xavfsiz_yuklash... OK
+  Applying news.0001_initial... OK
+  Applying news.0002_news_min_desc_alter_news_description_and_more... OK
+  Applying news.0003_alter_news_min_desc... OK
+  Applying news.0004_xavfsiz_yuklash... OK
+  Applying otp_static.0001_initial... OK
+  Applying otp_static.0002_throttling... OK
+  Applying otp_static.0003_add_timestamps... OK
+  Applying otp_totp.0001_initial... OK
+  Applying otp_totp.0002_auto_20190420_0723... OK
+  Applying otp_totp.0003_add_timestamps... OK
+  Applying sessions.0001_initial...test_administrator_cannot_raise_own_rights (apps.base.test_security.RoleTests.test_administrator_cannot_raise_own_rights) ... ok
+test_audit_log_cannot_be_deleted_even_by_superuser (apps.base.test_security.RoleTests.test_audit_log_cannot_be_deleted_even_by_superuser) ... ok
+test_editor (apps.base.test_security.RoleTests.test_editor) ... ok
+test_admin_password_guessing_is_locked (apps.base.test_security.SecurityTests.test_admin_password_guessing_is_locked) ... 2026-12-22 22:54:23,854 WARNING axes.handlers.database AXES: New login failure by {username: "********************", ip_address: "********************", user_agent: "<unknown>", path_info: "/admin/login/"}. Created new record in the database.
+2026-12-22 22:54:24,051 WARNING axes.handlers.database AXES: Repeated login failure by {username: "********************", ip_address: "********************", user_agent: "<unknown>", path_info: "/admin/login/"}. Updated existing record in the database.
+2026-12-22 22:54:24,239 WARNING axes.handlers.database AXES: Repeated login failure by {username: "********************", ip_address: "********************", user_agent: "<unknown>", path_info: "/admin/login/"}. Updated existing record in the database.
+2026-12-22 22:54:24,456 WARNING axes.handlers.database AXES: Repeated login failure by {username: "********************", ip_address: "********************", user_agent: "<unknown>", path_info: "/admin/login/"}. Updated existing record in the database.
+2026-12-22 22:54:24,634 WARNING axes.handlers.database AXES: Repeated login failure by {username: "********************", ip_address: "********************", user_agent: "<unknown>", path_info: "/admin/login/"}. Updated existing record in the database.
+2026-12-22 22:54:24,635 WARNING axes.handlers.database AXES: Locking out {username: "********************", ip_address: "********************", user_agent: "<unknown>", path_info: "/admin/login/"} after repeated login failures.
+2026-12-22 22:54:24,641 WARNING axes.handlers.database AXES: Repeated login failure by {username: "********************", ip_address: "********************", user_agent: "<unknown>", path_info: "/admin/login/"}. Updated existing record in the database.
+2026-12-22 22:54:24,642 WARNING axes.handlers.database AXES: Locking out {username: "********************", ip_address: "********************", user_agent: "<unknown>", path_info: "/admin/login/"} after repeated login failures.
+ok
+test_behind_proxy_only_last_address_counts (apps.base.test_security.SecurityTests.test_behind_proxy_only_last_address_counts) ... ok
+test_contact_bot_trap (apps.base.test_security.SecurityTests.test_contact_bot_trap) ... ok
+test_contact_flood_is_limited (apps.base.test_security.SecurityTests.test_contact_flood_is_limited) ... ok
+test_foreign_video_link_is_rejected (apps.base.test_security.SecurityTests.test_foreign_video_link_is_rejected) ... ok
+test_html_disguised_as_pdf_is_rejected (apps.base.test_security.SecurityTests.test_html_disguised_as_pdf_is_rejected) ... ok
+test_html_file_is_rejected (apps.base.test_security.SecurityTests.test_html_file_is_rejected) ... ok
+test_image_with_wrong_extension_is_rejected (apps.base.test_security.SecurityTests.test_image_with_wrong_extension_is_rejected) ... ok
+test_old_record_can_be_edited_without_new_file (apps.base.test_security.SecurityTests.test_old_record_can_be_edited_without_new_file) ... ok
+test_real_pdf_is_accepted_and_renamed (apps.base.test_security.SecurityTests.test_real_pdf_is_accepted_and_renamed) ... ok
+test_safe_formatting_is_kept (apps.base.test_security.SecurityTests.test_safe_formatting_is_kept) ... ok
+test_security_headers (apps.base.test_security.SecurityTests.test_security_headers) ... ok
+test_spoofed_forwarded_header_does_not_bypass_limit (apps.base.test_security.SecurityTests.test_spoofed_forwarded_header_does_not_bypass_limit) ... ok
+test_too_large_pdf_is_rejected (apps.base.test_security.SecurityTests.test_too_large_pdf_is_rejected) ... ok
+test_xss_already_in_database (apps.base.test_security.SecurityTests.test_xss_already_in_database) ... ok
+test_xss_in_new_news (apps.base.test_security.SecurityTests.test_xss_in_new_news) ... ok
+test_password_alone_is_not_enough (apps.base.test_security.TwoFactorTests.test_password_alone_is_not_enough) ... ok
+test_password_is_not_echoed_back (apps.base.test_security.TwoFactorTests.test_password_is_not_echoed_back) ... ok
+test_totp_code (apps.base.test_security.TwoFactorTests.test_totp_code) ... ok
+test_valid_code_opens_admin_and_wrong_code_does_not (apps.base.test_security.TwoFactorTests.test_valid_code_opens_admin_and_wrong_code_does_not) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 6.599s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
