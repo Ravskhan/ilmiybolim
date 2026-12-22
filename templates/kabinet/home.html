@@ -1,0 +1,21 @@
+{% extends 'kabinet/base.html' %}
+{% load sana %}
+{% block title %}Kabinet{% endblock %}
+{% block context %}
+<section class="page-head"><div class="wrap"><h1>Bugun nima qoʻshasiz?</h1></div></section>
+<div class="wrap body">
+  {% if can_add %}
+  <ul class="actions-grid">
+    {% for s in can_add %}<li><a href="{% url 'kabinet:add' s.slug %}"><b>{{ s.one }} qoʻshish</b><span>{{ s.hint }}</span></a></li>{% endfor %}
+  </ul>
+  {% else %}<p class="empty">Sizga hali boʻlim biriktirilmagan. Sayt administratoriga murojaat qiling.</p>{% endif %}
+  {% if menu %}
+  <section class="edit-links"><h2>Oldin qoʻshilganlarni tahrirlash</h2>
+    <p>{% for s in menu %}<a href="{% url 'kabinet:list' s.slug %}">{{ s.plural }}</a>{% endfor %}</p></section>
+  {% endif %}
+  {% if history %}
+  <section class="edit-links"><h2>Oxirgi ishlaringiz</h2>
+    <ul class="log">{% for e in history %}<li><span>{{ e.object_repr }}</span><small>{% if e.is_addition %}qoʻshildi{% elif e.is_deletion %}oʻchirildi{% else %}oʻzgartirildi{% endif %}, {{ e.action_time|sana }}</small></li>{% endfor %}</ul></section>
+  {% endif %}
+</div>
+{% endblock %}

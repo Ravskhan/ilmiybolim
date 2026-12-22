@@ -13,7 +13,7 @@ venv\Scripts\python manage.py createsuperuser
 venv\Scripts\python manage.py runserver
 ```
 
-Sayt: http://127.0.0.1:8000, admin panel: http://127.0.0.1:8000/admin/
+Sayt: http://127.0.0.1:8000, xodimlar kabineti: http://127.0.0.1:8000/kabinet/, admin panel: http://127.0.0.1:8000/admin/
 
 PostgreSQL bo'lmasa, `.env` ichida `DB_ENGINE=sqlite` deb yozing. Bu faqat lokal ishlab chiqish uchun.
 
@@ -36,6 +36,8 @@ Sayt HTTPS bilan, Nginx kabi proksi ortida ishlashi kerak. Nginx `/static/` va `
 `X-Content-Type-Options: nosniff` qo'shadi va `client_max_body_size 55m` qo'yadi.
 
 - Yangi xodim: admin panelda foydalanuvchi yarating, "staff" belgisini va guruhni bering, so'ng `setup_2fa`.
+- Xodim `/kabinet/` orqali kiradi: e'lon, ilmiy ish, surat va video qo'shadi, tahrirlaydi, o'chiradi. Login, parol,
+  2FA va huquqlar admin panel bilan bir xil. Foydalanuvchilar, kafedralar va aloqa xabarlari faqat `/admin/` da.
 - Telefon yo'qolsa: `setup_2fa <login> --reset`. Kirish qulflansa: `axes_reset_username <login>`.
 
 PythonAnywhere'ga joylash: [docs/pythonanywhere.md](docs/pythonanywhere.md).

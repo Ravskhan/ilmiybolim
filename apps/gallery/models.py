@@ -11,14 +11,16 @@ from apps.base.uploads import UploadTo, validate_photo
 
 
 class Photo(models.Model):
-    title = models.CharField(max_length=1023, blank=True)
-    description = models.TextField(blank=True)
-    photo = models.ImageField(upload_to=UploadTo('gallery'), validators=[validate_photo])
-    views = models.IntegerField(default=1)
-    added_date = models.DateTimeField(auto_now_add=True)
+    title = models.CharField("Surat nomi", max_length=1023, blank=True)
+    description = models.TextField("Izoh", blank=True)
+    photo = models.ImageField("Surat fayli", upload_to=UploadTo('gallery'), validators=[validate_photo])
+    views = models.IntegerField("Koʻrishlar", default=1)
+    added_date = models.DateTimeField("Qoʻshilgan sana", auto_now_add=True)
 
     class Meta:
         ordering = ['-added_date']
+        verbose_name = "surat"
+        verbose_name_plural = "Suratlar"
 
 
     def __str__(self):
@@ -26,13 +28,15 @@ class Photo(models.Model):
 
 
 class Video(models.Model):
-    title = models.CharField(max_length=1023)
-    link = models.URLField(max_length=200, blank=True)
-    views = models.IntegerField(default=1)
-    added_date = models.DateTimeField(auto_now_add=True)
+    title = models.CharField("Video nomi", max_length=1023)
+    link = models.URLField("YouTube havolasi", max_length=200, blank=True)
+    views = models.IntegerField("Koʻrishlar", default=1)
+    added_date = models.DateTimeField("Qoʻshilgan sana", auto_now_add=True)
 
     class Meta:
         ordering = ['-added_date']
+        verbose_name = "video"
+        verbose_name_plural = "Videolar"
 
 
     def __str__(self):

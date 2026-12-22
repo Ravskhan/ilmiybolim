@@ -1,0 +1,10 @@
+{% extends 'kabinet/base.html' %}
+{% block title %}Oʻchirish{% endblock %}
+{% block context %}
+<section class="page-head"><div class="wrap"><h1>Rostdan ham oʻchirasizmi?</h1></div></section>
+<div class="wrap body narrow">
+  <p><b>{{ object.title|default:"Nomsiz" }}</b></p>
+  <p>Saytdan olib tashlanadi. Bu amalni ortga qaytarib boʻlmaydi.</p>
+  <form method="post" class="submit">{% csrf_token %}<button class="btn red" type="submit">Ha, oʻchirish</button> <a href="{% url 'kabinet:list' section.slug %}">Yoʻq, qoldirish</a></form>
+</div>
+{% endblock %}

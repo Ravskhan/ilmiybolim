@@ -14,8 +14,8 @@ class TwoFactorForm(OTPAdminAuthenticationForm):
         widget=forms.TextInput(attrs={"autocomplete": "one-time-code"}))
     otp_error_messages = OTPAdminAuthenticationForm.otp_error_messages | {
         "token_required": "Autentifikator ilovasidagi kodni kiriting.",  # nosec B105 - xabar matni
-        "invalid_token": "Kod noto'g'ri yoki muddati o'tgan.",  # nosec B105
-        "device_required": "Kod noto'g'ri yoki sizga 2FA ulanmagan. Administratorga murojaat qiling.",
+        "invalid_token": "Kod notoʻgʻri yoki muddati oʻtgan.",  # nosec B105
+        "device_required": "Kod notoʻgʻri yoki sizga 2FA ulanmagan. Administratorga murojaat qiling.",
     }
 
     def _chosen_device(self, user):
@@ -29,7 +29,7 @@ class TwoFactorForm(OTPAdminAuthenticationForm):
 
 
 class IlmiyAdminSite(AdminSite):
-    site_header = site_title = "IIAU Ilmiy bo'limi"
+    site_header = site_title = "IIAU Ilmiy boʻlimi"
     index_title = "Boshqaruv"
     login_template = "admin/login_2fa.html"
 

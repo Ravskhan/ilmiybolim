@@ -64,6 +64,7 @@ INSTALLED_APPS = [
     'apps.library',
     'apps.news',
     'apps.gallery',
+    'apps.kabinet',
 
 ]
 
@@ -175,6 +176,8 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+
+LOGIN_URL = "kabinet:login"
 
 # --- Xavfsizlik ---
 

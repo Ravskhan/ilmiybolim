@@ -20,25 +20,27 @@ class Library(models.Model):
         (5, "Monografiya"),
     )
 
-    type = models.IntegerField(choices=DOCUMENT_TYPE)
-    department = models.ForeignKey(Department, on_delete=models.SET_NULL, null=True)
+    type = models.IntegerField("Ish turi", choices=DOCUMENT_TYPE)
+    department = models.ForeignKey(Department, verbose_name="Kafedra", on_delete=models.SET_NULL, null=True)
 
-    full_name = models.CharField(max_length=255)
-    job_title = models.IntegerField(choices=JOB_TITLE)
+    full_name = models.CharField("Muallif", max_length=255)
+    job_title = models.IntegerField("Muallif kim", choices=JOB_TITLE)
 
-    title = models.CharField(max_length=1023)
-    description = models.TextField()
+    title = models.CharField("Ish nomi", max_length=1023)
+    description = models.TextField("Annotatsiya")
     published_year = models.PositiveSmallIntegerField(
         "Nashr yili", null=True, blank=True,
         validators=[MinValueValidator(1900), MaxValueValidator(2100)],
     )
-    pdf = models.FileField(upload_to=UploadTo('documents'), validators=[validate_pdf])
+    pdf = models.FileField("PDF fayl", upload_to=UploadTo('documents'), validators=[validate_pdf])
 
-    views = models.IntegerField(default=1)
-    added_date = models.DateTimeField(auto_now_add=True)
+    views = models.IntegerField("Koʻrishlar", default=1)
+    added_date = models.DateTimeField("Qoʻshilgan sana", auto_now_add=True)
 
     class Meta:
         ordering = ['-added_date']
+        verbose_name = "ilmiy ish"
+        verbose_name_plural = "Ilmiy ishlar (kutubxona)"
 
 
     def __str__(self):

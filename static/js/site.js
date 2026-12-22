@@ -71,3 +71,45 @@ document.querySelectorAll('[data-lightbox]').forEach((list) => {
 if (matchMedia('(max-width: 56rem)').matches) {
   document.querySelectorAll('[data-narrow-close]').forEach((d) => { d.open = false; });
 }
+
+// Kabinet: fayl tanlanganda darhol tekshirish va suratni oldindan ko'rsatish.
+// Bu faqat qulaylik uchun, asosiy tekshiruv serverda.
+document.querySelectorAll('input[type="file"][data-max-mb]').forEach((input) => {
+  input.addEventListener('change', () => {
+    input.parentElement.querySelectorAll('.preview, .file-error').forEach((el) => el.remove());
+    const file = input.files[0];
+    if (!file) return;
+    const allowed = input.accept.split(',').some((ext) => file.name.toLowerCase().endsWith(ext));
+    const limit = Number(input.dataset.maxMb);
+    let problem = '';
+    if (!allowed) problem = `Bu fayl turi mos emas. Kerakli tur: ${input.accept.replaceAll('.', '').replaceAll(',', ', ')}.`;
+    else if (file.size > limit * 1024 * 1024) problem = `Fayl juda katta. Eng koʻpi ${limit} MB.`;
+    if (problem) {
+      const p = document.createElement('p');
+      p.className = 'file-error';
+      p.setAttribute('role', 'alert');
+      p.textContent = problem;
+      input.value = '';
+      input.after(p);
+    } else if (!file.name.toLowerCase().endsWith('.pdf')) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.className = 'preview';
+        img.alt = 'Tanlangan surat';
+        img.src = reader.result;
+        input.after(img);
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+});
+
+// Ikki marta bosilsa, yozuv ikki marta qo'shilmasin.
+document.querySelectorAll('form[data-once]').forEach((form) => {
+  form.addEventListener('submit', () => {
+    const button = form.querySelector('[type="submit"]');
+    setTimeout(() => { button.disabled = true; button.textContent = 'Yuborilmoqda...'; });
+  });
+});
+addEventListener('pageshow', (e) => { if (e.persisted && document.querySelector('form[data-once]')) location.reload(); });

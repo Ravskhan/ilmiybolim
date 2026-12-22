@@ -105,7 +105,7 @@ application = get_wsgi_application()
 - [ ] `http://` bilan yozilganda ham `https://` ga o'tadi.
 - [ ] `/yoq/` manzilida o'zimizning "Sahifa topilmadi" sahifasi chiqadi, texnik xato matni emas.
 - [ ] `/admin/` ga parol va telefondagi kod bilan kiriladi, kodsiz kirilmaydi.
-- [ ] Admin panelda sinov e'loni va PDF yuklanadi, saytda ochiladi, so'ng o'chiriladi.
+- [ ] `/kabinet/` da sinov e'loni va PDF yuklanadi, saytda ochiladi, so'ng o'chiriladi.
 - [ ] Aloqa formasidan yuborilgan xabar admin panelda ko'rinadi.
 
 ## 6. Xato chiqsa
@@ -122,6 +122,31 @@ Avval **Web** sahifasidagi **Error log** oxirini o'qing.
 | Telefon yo'qoldi | `python manage.py setup_2fa ADMIN_LOGINI --reset` |
 
 `.env` o'zgargach, har safar **Reload** bosing.
+
+## 7. Xodim qo'shish
+
+1. `/admin/` → **Foydalanuvchilar → Qo'shish**: login va vaqtinchalik parol bering.
+2. Ochilgan sahifada **xodimlik holati** belgisini qo'ying va **Kontent muharriri** guruhini tanlang. Superfoydalanuvchi belgisini qo'ymang.
+3. Konsolda `python manage.py setup_2fa XODIM_LOGINI` ni ishga tushiring, QR kodni xodim o'z telefoni bilan skanerlasin.
+4. Xodim `/kabinet/` ga kiradi va o'ng yuqoridagi menyudan parolini o'zgartiradi.
+
+## 8. Saytni yangilash
+
+Konsolda (bazaning nusxasi avval olinadi, `.env`, `db.sqlite3` va `media/` ga tegilmaydi):
+
+```bash
+workon ilmiy
+cd ~/ilmiybolim
+cp db.sqlite3 ~/zaxira-$(date +%F-%H%M).sqlite3
+git fetch origin
+git reset --hard origin/yangilash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py setup_roles
+python manage.py collectstatic --noinput
+```
+
+So'ng **Web → Reload**. `git reset --hard` serverda kodga qo'lda kiritilgan o'zgarishlarni o'chiradi, shuning uchun kodni faqat o'z kompyuteringizda o'zgartiring.
 
 ## 7. Yangilash
 

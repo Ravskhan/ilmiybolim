@@ -21,9 +21,10 @@ NEWS_TYPE = (
 
 
 class News(models.Model):
-    news_type = models.IntegerField(choices=NEWS_TYPE)
-    title = models.CharField(max_length=1023)
+    news_type = models.IntegerField("Eʼlon turi", choices=NEWS_TYPE)
+    title = models.CharField("Sarlavha", max_length=1023)
     description = ProseEditorField(
+        "Matn",
         extensions={
             "Bold": True, "Italic": True, "Underline": True, "Heading": {"levels": [2, 3, 4]},
             "BulletList": True, "OrderedList": True, "ListItem": True, "Blockquote": True, "HorizontalRule": True,
@@ -31,13 +32,16 @@ class News(models.Model):
             "Image": True, "HardBreak": True,
         },
         sanitize=clean_html)
-    photo = models.ImageField(upload_to=UploadTo('news'), default='back1.jpg', validators=[validate_photo])
-    min_desc = models.TextField(max_length=200, blank=True)  # yangi o'zgaruvchi
-    views = models.IntegerField(default=1)
-    added_date = models.DateTimeField(auto_now_add=True)
+    photo = models.ImageField(
+        "Surat", upload_to=UploadTo('news'), default='back1.jpg', validators=[validate_photo])
+    min_desc = models.TextField("Qisqa matn", max_length=200, blank=True)
+    views = models.IntegerField("Koʻrishlar", default=1)
+    added_date = models.DateTimeField("Qoʻshilgan sana", auto_now_add=True)
 
     class Meta:
         ordering = ['-added_date']
+        verbose_name = "eʼlon"
+        verbose_name_plural = "Eʼlonlar"
 
 
     def save(self, *args, **kwargs):

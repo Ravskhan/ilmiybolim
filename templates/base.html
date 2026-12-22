@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
 <link rel="stylesheet" href="{% static 'css/site.css' %}">
 <script src="{% static 'js/site.js' %}" defer></script>
+{% block head %}{% endblock %}
 </head>
 <body>
 <a class="skip" href="#asosiy">{% translate "Asosiy mazmunga oʻtish" %}</a>
@@ -26,7 +27,7 @@
       <span><b>{% translate "Ilmiy boʻlim" %}</b><span>{% translate "Oʻzbekiston xalqaro islomshunoslik akademiyasi" %}</span></span>
     </a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menyu">{% translate "Menyu" %}</button>
-    <nav id="menyu" class="nav" aria-label="{% translate "Asosiy menyu" %}">
+    {% block nav %}<nav id="menyu" class="nav" aria-label="{% translate "Asosiy menyu" %}">
       <ul>
         <li class="has-sub">
           <button type="button" aria-expanded="false" aria-controls="sub-news">{% translate "Eʼlonlar" %}</button>
@@ -52,7 +53,7 @@
         </li>
         <li><a href="{% url 'contactus' %}">{% translate "Aloqa" %}</a></li>
       </ul>
-    </nav>
+    </nav>{% endblock %}
   </div>
 </header>
 <main id="asosiy" tabindex="-1">
@@ -79,7 +80,8 @@
     <address>
       {% translate "Toshkent shahri, A. Qodiriy koʻchasi, 11-uy" %}<br>
       <a href="https://iiau.uz" rel="noopener">iiau.uz</a><br>
-      <a href="https://t.me/iiau_official" rel="noopener">{% translate "Akademiya Telegram kanali" %}</a>
+      <a href="https://t.me/iiau_official" rel="noopener">{% translate "Akademiya Telegram kanali" %}</a><br>
+      <a href="{% url 'kabinet:home' %}">{% translate "Xodimlar kabineti" %}</a>
     </address>
   </div>
 </footer>

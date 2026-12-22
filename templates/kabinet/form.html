@@ -1,0 +1,23 @@
+{% extends 'kabinet/base.html' %}
+{% block title %}{{ section.one }}{% endblock %}
+{% load static %}
+{% block head %}{% if section.slug == 'elonlar' %}<script src="{% static 'js/muharrir-uz.js' %}"></script>{% endif %}{{ form.media }}{% endblock %}
+{% block context %}
+<section class="page-head"><div class="wrap"><a class="back" href="{% url 'kabinet:list' section.slug %}">{{ section.plural }}</a><h1>{% if object %}{{ section.one }}ni tahrirlash{% else %}{{ section.one }} qoʻshish{% endif %}</h1></div></section>
+<div class="wrap body narrow wide">
+  {% if form.errors %}<p class="flash alert-danger" role="alert">Saqlanmadi. Qizil bilan belgilangan joylarni toʻgʻrilang.{% if form.files %} Faylni qaytadan tanlang.{% endif %}</p>{% endif %}
+  {{ form.non_field_errors }}
+  <form class="fields" method="post" enctype="multipart/form-data" data-once>
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="{% if field.errors %}bad{% endif %}">
+      {{ field.label_tag }}
+      {% if field.help_text %}<p class="help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
+      {% if object and field.field.widget.input_type == 'file' and field.value and field.value.name != 'back1.jpg' %}<p class="help"><a href="{{ field.value.url }}" target="_blank" rel="noopener">Hozirgi faylni koʻrish</a>. Almashtirish kerak boʻlmasa, yangi fayl tanlamang.</p>{% endif %}
+      {{ field }}{{ field.errors }}
+    </div>
+    {% endfor %}
+    <p class="submit"><button class="btn" type="submit">{% if object %}Oʻzgarishlarni saqlash{% else %}Saytga qoʻyish{% endif %}</button> <a href="{% url 'kabinet:list' section.slug %}">Bekor qilish</a></p>
+  </form>
+</div>
+{% endblock %}

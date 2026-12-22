@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Xodimlar kabineti{% endblock %}
+{% block context %}
+<section class="page-head"><div class="wrap"><h1>Xodimlar kabineti</h1><p>Saytga eʼlon, ilmiy ish, surat va video qoʻshish uchun kiring.</p></div></section>
+<div class="wrap body narrow">
+  {% for error in form.non_field_errors %}<p class="flash alert-danger" role="alert">{{ error }}</p>{% endfor %}
+  <form class="fields" method="post">
+    {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+    <div><label for="id_username">Login</label>{{ form.username }}{{ form.username.errors }}</div>
+    <div><label for="id_password">Parol</label>{{ form.password }}{{ form.password.errors }}</div>
+    {% if form.otp_token %}<div><label for="id_otp_token">Telefondagi kod</label><p class="help">Autentifikator ilovasidagi 6 xonali son. Telefon yoningizda boʻlmasa, zaxira kodni yozing.</p>{{ form.otp_token }}</div>{% endif %}
+    <button class="btn" type="submit">Kirish</button>
+  </form>
+  <p class="help">Parolni unutgan boʻlsangiz yoki telefoningiz almashgan boʻlsa, sayt administratoriga murojaat qiling.</p>
+</div>
+{% endblock %}

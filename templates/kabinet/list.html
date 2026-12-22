@@ -1,0 +1,28 @@
+{% extends 'kabinet/base.html' %}
+{% load sana %}
+{% block title %}{{ section.plural }}{% endblock %}
+{% block context %}
+<section class="page-head"><div class="wrap head-row"><h1>{{ section.plural }}</h1>{% if can_add %}<a class="btn" href="{% url 'kabinet:add' section.slug %}">{{ section.one }} qoʻshish</a>{% endif %}</div></section>
+<div class="wrap body">
+  <form class="search small find" method="get" role="search">
+    <label for="q">Nomi boʻyicha qidirish</label>
+    <div><input id="q" name="q" type="search" value="{{ query }}"><button type="submit">Qidirish</button></div>
+  </form>
+  {% if items %}
+  <ul class="manage">
+    {% for item in items %}
+    <li>
+      <div><b>{{ item.title|default:"Nomsiz" }}</b><small>{{ item.added_date|sana }}, {{ item.views }} marta koʻrilgan</small></div>
+      <p>
+        <a href="{% url section.detail item.pk %}">Saytda koʻrish</a>
+        {% if can_change %}<a href="{% url 'kabinet:edit' section.slug item.pk %}">Tahrirlash</a>{% endif %}
+        {% if can_delete %}<a class="danger" href="{% url 'kabinet:delete' section.slug item.pk %}">Oʻchirish</a>{% endif %}
+      </p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% include 'pagination.html' %}
+  {% elif query %}<p class="empty">“{{ query }}” topilmadi. <a href="{{ request.path }}">Hammasini koʻrsatish</a></p>
+  {% else %}<p class="empty">Bu boʻlim hozircha boʻsh.</p>{% endif %}
+</div>
+{% endblock %}

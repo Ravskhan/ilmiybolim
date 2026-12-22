@@ -32,7 +32,7 @@ def _is_new(file):
 
 def _check_size(file, limit):
     if file.size > limit:
-        raise ValidationError(_("Fayl juda katta. Eng ko'pi %(mb)s MB."), params={"mb": limit // 1024 ** 2})
+        raise ValidationError(_("Fayl juda katta. Eng koʻpi %(mb)s MB."), params={"mb": limit // 1024 ** 2})
 
 
 def validate_pdf(file):
@@ -60,10 +60,10 @@ def validate_photo(file):
         with Image.open(file, formats=("JPEG", "PNG", "WEBP")) as image:
             actual, (width, height) = image.format, image.size
     except (OSError, ValueError, Image.DecompressionBombError) as error:
-        raise ValidationError(_("Rasm faylini o'qib bo'lmadi.")) from error
+        raise ValidationError(_("Rasm faylini oʻqib boʻlmadi.")) from error
     finally:
         file.seek(0)
     if actual != expected:
         raise ValidationError(_("Rasm kengaytmasi uning haqiqiy turiga mos emas."))
     if width * height > settings.MAX_IMAGE_PIXELS:
-        raise ValidationError(_("Rasm o'lchami juda katta."))
+        raise ValidationError(_("Rasm oʻlchami juda katta."))
