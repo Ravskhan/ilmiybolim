@@ -29,10 +29,10 @@ WORKS = [
 ]
 # Repozitoriydagi akademiyaga tegishli suratlar.
 PHOTOS = [
+    ("gallery/defalut.jpg", "Akademiya binosi"),
     ("gallery/photo_2024-06-20_18-49-36.jpg", "Yig'ilish"),
     ("gallery/65385266_2363005463934658_8230072274544230400_n.jpg", "Talabalar majlislar zalida"),
     ("gallery/1698813052385.png", "Hamkorlik uchrashuvi"),
-    ("gallery/defalut.jpg", "Akademiya binosi"),
 ]
 PDF = (b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n"
        b"2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n"
